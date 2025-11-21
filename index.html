@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participación en Clase</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- jsPDF & AutoTable -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+    
+    <!-- SheetJS (XLSX) for Excel parsing -->
+    <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .star-rating svg {
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .star-rating svg:hover {
+            transform: scale(1.2);
+        }
+        /* Drag & Drop Highlight Styles */
+        .drag-over {
+            background-color: #eff6ff !important; /* blue-50 */
+            border-color: #3b82f6 !important; /* blue-500 */
+            transform: scale(1.02);
+        }
+        .drag-over-indigo {
+            background-color: #eef2ff !important; /* indigo-50 */
+            border-color: #6366f1 !important; /* indigo-500 */
+            transform: scale(1.02);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 2px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+    </style>
+<style type="text/css">
+.grande { font-size: 60px; }
+</style>
+<script>
+// Escribir aqui el código Javascript
+</script>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.relative{position:relative}.sticky{position:sticky}.top-0{top:0px}.z-10{z-index:10}.z-20{z-index:20}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.ml-2{margin-left:0.5rem}.mr-2{margin-right:0.5rem}.mr-3{margin-right:0.75rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-4{margin-top:1rem}.mt-8{margin-top:2rem}.mt-auto{margin-top:auto}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-16{height:4rem}.h-4{height:1rem}.h-48{height:12rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-64{height:16rem}.h-8{height:2rem}.max-h-96{max-height:24rem}.min-h-screen{min-height:100vh}.w-1\/3{width:33.333333%}.w-1\/4{width:25%}.w-16{width:4rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.flex-grow{flex-grow:1}@keyframes spin{to{transform:rotate(360deg)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-3{gap:0.75rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-8 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(2rem * var(--tw-space-x-reverse));margin-left:calc(2rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.rounded{border-radius:0.25rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-blue-300{--tw-border-opacity:1;border-color:rgb(147 197 253 / var(--tw-border-opacity, 1))}.border-blue-600{--tw-border-opacity:1;border-color:rgb(37 99 235 / var(--tw-border-opacity, 1))}.border-gray-300{--tw-border-opacity:1;border-color:rgb(209 213 219 / var(--tw-border-opacity, 1))}.border-indigo-300{--tw-border-opacity:1;border-color:rgb(165 180 252 / var(--tw-border-opacity, 1))}.border-indigo-600{--tw-border-opacity:1;border-color:rgb(79 70 229 / var(--tw-border-opacity, 1))}.border-red-100{--tw-border-opacity:1;border-color:rgb(254 226 226 / var(--tw-border-opacity, 1))}.border-red-200{--tw-border-opacity:1;border-color:rgb(254 202 202 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-blue-100{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-green-100{--tw-bg-opacity:1;background-color:rgb(220 252 231 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-orange-100{--tw-bg-opacity:1;background-color:rgb(255 237 213 / var(--tw-bg-opacity, 1))}.bg-red-100{--tw-bg-opacity:1;background-color:rgb(254 226 226 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-12{padding-top:3rem;padding-bottom:3rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.pt-8{padding-top:2rem}.text-left{text-align:left}.text-center{text-align:center}.text-2xl{font-size:1.5rem;line-height:2rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tracking-tight{letter-spacing:-0.025em}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-blue-500{--tw-text-opacity:1;color:rgb(59 130 246 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-800{--tw-text-opacity:1;color:rgb(30 64 175 / var(--tw-text-opacity, 1))}.text-green-600{--tw-text-opacity:1;color:rgb(22 163 74 / var(--tw-text-opacity, 1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-orange-600{--tw-text-opacity:1;color:rgb(234 88 12 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-red-600{--tw-text-opacity:1;color:rgb(220 38 38 / var(--tw-text-opacity, 1))}.text-red-700{--tw-text-opacity:1;color:rgb(185 28 28 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-shadow{transition-property:box-shadow;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:border-green-500:hover{--tw-border-opacity:1;border-color:rgb(34 197 94 / var(--tw-border-opacity, 1))}.hover\:border-orange-500:hover{--tw-border-opacity:1;border-color:rgb(249 115 22 / var(--tw-border-opacity, 1))}.hover\:border-red-500:hover{--tw-border-opacity:1;border-color:rgb(239 68 68 / var(--tw-border-opacity, 1))}.hover\:border-slate-300:hover{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-green-50:hover{--tw-bg-opacity:1;background-color:rgb(240 253 244 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-orange-50:hover{--tw-bg-opacity:1;background-color:rgb(255 247 237 / var(--tw-bg-opacity, 1))}.hover\:bg-red-50:hover{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.hover\:bg-red-600:hover{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:shadow-md:hover{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.hover\:shadow-xl:hover{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.focus\:border-transparent:focus{border-color:transparent}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-indigo-500:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:mb-0{margin-bottom:0px}.sm\:block{display:block}.sm\:flex-row{flex-direction:row}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}}@media (min-width: 768px){.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:px-8{padding-left:2rem;padding-right:2rem}}</style></head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 shadow-sm sticky top-0 z-20">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="bg-indigo-600 p-2 rounded-lg flex items-center justify-center">
+                    <i data-lucide="graduation-cap" class="text-white w-6 h-6"></i>
+                </div>
+                <h1 class="text-xl font-bold text-slate-800 tracking-tight">PARTICIPACIÓN<span class="text-indigo-600">CLASE</span></h1>
+            </div>
+            <div class="text-sm text-slate-500 font-medium hidden sm:block">
+                Gestión Docente v1.0
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="bg-white border-b border-slate-200 shadow-sm z-10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <nav class="flex space-x-8" aria-label="Tabs">
+                <button onclick="switchTab('info')" id="tab-btn-info" class="tab-btn group inline-flex items-center py-4 px-1 border-b-2 font-medium text-sm transition-colors duration-200 border-indigo-600 text-indigo-600">
+                    <i data-lucide="info" class="mr-2 w-5 h-5"></i> Información
+                </button>
+                <button onclick="switchTab('class')" id="tab-btn-class" class="tab-btn group inline-flex items-center py-4 px-1 border-b-2 border-transparent font-medium text-sm transition-colors duration-200 text-slate-500 hover:text-slate-700 hover:border-slate-300">
+                    <i data-lucide="book-open" class="mr-2 w-5 h-5"></i> En clase
+                </button>
+                <button onclick="switchTab('analysis')" id="tab-btn-analysis" class="tab-btn group inline-flex items-center py-4 px-1 border-b-2 border-transparent font-medium text-sm transition-colors duration-200 text-slate-500 hover:text-slate-700 hover:border-slate-300">
+                    <i data-lucide="pie-chart" class="mr-2 w-5 h-5"></i> Análisis
+                </button>
+                <button onclick="switchTab('export')" id="tab-btn-export" class="tab-btn group inline-flex items-center py-4 px-1 border-b-2 border-transparent font-medium text-sm transition-colors duration-200 text-slate-500 hover:text-slate-700 hover:border-slate-300">
+                    <i data-lucide="download" class="mr-2 w-5 h-5"></i> Exportación
+                </button>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow bg-slate-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            
+            <!-- TAB 1: INFORMACIÓN -->
+            <div id="tab-info" class="tab-content active">
+                <div class="text-center mb-8">
+                    <h2 class="text-2xl font-bold text-slate-800">Carga de Datos</h2>
+                    <p class="text-slate-500">Arrastra o selecciona tus archivos Excel/CSV. Se leerá la <strong>primera columna</strong>.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Zona Alumnado -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col items-center transition-all">
+                        <div class="w-16 h-16 bg-blue-50 rounded-full flex items-center justify-center mb-4 text-blue-600">
+                            <i data-lucide="users" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-slate-800 mb-2">Alumnado</h3>
+                        <p class="text-sm text-slate-500 text-center mb-6">Arrastra aquí tu lista de clase (.xlsx, .csv)</p>
+                        
+                        <div class="w-full relative">
+                            <input type="file" id="file-students" class="hidden" accept=".xlsx, .xls, .csv" onchange="handleFileSelect(event, 'students')">
+                            <label for="file-students" id="drop-students" class="flex flex-col items-center justify-center w-full h-48 border-2 border-blue-300 border-dashed rounded-lg cursor-pointer bg-blue-50 hover:bg-blue-100 transition-all duration-200" ondragover="handleDragOver(event, this, 'drag-over')" ondragleave="handleDragLeave(event, this, 'drag-over')" ondrop="handleDrop(event, this, 'drag-over', 'students')">
+                                
+                                <div id="students-loading" class="hidden animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600"></div>
+                                <div id="students-placeholder" class="flex flex-col items-center p-4 text-center">
+                                    <i data-lucide="upload" class="w-8 h-8 mb-4 text-blue-500"></i>
+                                    <p class="mb-2 text-sm text-slate-600"><span class="font-semibold">Click para subir</span> o arrastra</p>
+                                    <p class="text-xs text-slate-400">Excel o CSV</p>
+                                </div>
+                            </label>
+                        </div>
+                        <div id="students-status" class="mt-4 text-green-600 text-sm font-medium hidden items-center">
+                            <i data-lucide="check-circle" class="w-4 h-4 mr-2"></i> <span id="students-count">0</span> alumnos cargados
+                        </div>
+                        <div id="students-error" class="mt-2 text-red-500 text-xs hidden"></div>
+                    </div>
+
+                    <!-- Zona Currículo -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200 flex flex-col items-center transition-all">
+                        <div class="w-16 h-16 bg-indigo-50 rounded-full flex items-center justify-center mb-4 text-indigo-600">
+                            <i data-lucide="book-open" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold text-slate-800 mb-2">Currículo</h3>
+                        <p class="text-sm text-slate-500 text-center mb-6">Arrastra aquí las competencias (.xlsx, .csv)</p>
+                        
+                        <div class="w-full relative">
+                            <input type="file" id="file-curriculum" class="hidden" accept=".xlsx, .xls, .csv" onchange="handleFileSelect(event, 'curriculum')">
+                            <label for="file-curriculum" id="drop-curriculum" class="flex flex-col items-center justify-center w-full h-48 border-2 border-indigo-300 border-dashed rounded-lg cursor-pointer bg-indigo-50 hover:bg-indigo-100 transition-all duration-200" ondragover="handleDragOver(event, this, 'drag-over-indigo')" ondragleave="handleDragLeave(event, this, 'drag-over-indigo')" ondrop="handleDrop(event, this, 'drag-over-indigo', 'curriculum')">
+                                
+                                <div id="curriculum-loading" class="hidden animate-spin rounded-full h-8 w-8 border-b-2 border-indigo-600"></div>
+                                <div id="curriculum-placeholder" class="flex flex-col items-center p-4 text-center">
+                                    <i data-lucide="upload" class="w-8 h-8 mb-4 text-indigo-500"></i>
+                                    <p class="mb-2 text-sm text-slate-600"><span class="font-semibold">Click para subir</span> o arrastra</p>
+                                    <p class="text-xs text-slate-400">Excel o CSV</p>
+                                </div>
+                            </label>
+                        </div>
+                        <div id="curriculum-status" class="mt-4 text-green-600 text-sm font-medium hidden items-center">
+                            <i data-lucide="check-circle" class="w-4 h-4 mr-2"></i> <span id="curriculum-count">0</span> competencias cargadas
+                        </div>
+                        <div id="curriculum-error" class="mt-2 text-red-500 text-xs hidden"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: EN CLASE -->
+            <div id="tab-class" class="tab-content">
+                <div class="max-w-2xl mx-auto bg-white p-8 rounded-xl shadow-sm border border-slate-200">
+                    <h2 class="text-2xl font-bold text-slate-800 mb-6 flex items-center">
+                        <span class="bg-indigo-100 text-indigo-600 p-2 rounded-lg mr-3">
+                            <i data-lucide="star" class="w-5 h-5"></i>
+                        </span>
+                        Registro en Clase
+                    </h2>
+
+                    <!-- Warning if no data -->
+                    <div id="no-data-warning" class="hidden bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6 text-amber-800 flex items-center">
+                        <i data-lucide="alert-circle" class="w-6 h-6 mr-3"></i>
+                        <div>
+                            <p class="font-semibold">Faltan datos</p>
+                            <p class="text-sm">Por favor carga alumnos y competencias en la pestaña "Información".</p>
+                        </div>
+                    </div>
+
+                    <form id="participation-form" onsubmit="saveParticipation(event)" class="space-y-6">
+                        <!-- Student Select -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Alumna/o *</label>
+                            <select id="select-student" class="w-full rounded-lg border border-slate-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-shadow bg-white">
+                                <option value="">Seleccionar estudiante...</option>
+                            </select>
+                        </div>
+
+                        <!-- Competency Select -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Competencia Específica *</label>
+                            <select id="select-competency" class="w-full rounded-lg border border-slate-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-shadow bg-white">
+                                <option value="">Seleccionar competencia...</option>
+                            </select>
+                        </div>
+
+                        <!-- Volunteer Checkbox -->
+                        <div class="flex items-center">
+                            <input id="check-volunteer" type="checkbox" class="h-5 w-5 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                            <label for="check-volunteer" class="ml-2 block text-sm text-slate-700">Participación Voluntaria</label>
+                        </div>
+
+                        <!-- Rating Stars -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-2">Valoración del Aprendizaje *</label>
+                            <div class="flex space-x-2 star-rating" id="star-container">
+                                <!-- Stars injected by JS -->
+                            </div>
+                            <input type="hidden" id="rating-value" value="0">
+                            <p class="text-xs text-slate-400 mt-1">1 (Bajo) - 5 (Excelente)</p>
+                        </div>
+
+                        <!-- Difficulties -->
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Dificultades Detectadas</label>
+                            <textarea id="text-difficulties" rows="3" placeholder="Observaciones sobre dificultades o bloqueos..." class="w-full rounded-lg border border-slate-300 px-4 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-shadow"></textarea>
+                        </div>
+
+                        <!-- Feedback Toast Area -->
+                        <div id="form-feedback" class="hidden p-3 rounded-lg text-sm items-center"></div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="w-full flex justify-center items-center bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-6 rounded-lg transition-colors shadow-lg hover:shadow-xl">
+                            <i data-lucide="save" class="mr-2 w-5 h-5"></i> GUARDAR DATOS
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- TAB 3: ANÁLISIS -->
+            <div id="tab-analysis" class="tab-content">
+                <div id="analysis-empty" class="text-center py-12 text-slate-500 hidden">
+                    <p class="text-xl mb-2">Aún no hay datos registrados.</p>
+                    <p>Registra actividad o carga alumnos en "Información" para ver el análisis.</p>
+                </div>
+
+                <div id="analysis-content" class="space-y-8">
+                    
+                    <!-- Table 1: Student Participation (Full Roster) -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-100 bg-slate-50 flex justify-between items-center">
+                            <h3 class="font-bold text-slate-800 text-lg">Participación del alumnado</h3>
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">Listado Completo</span>
+                        </div>
+                        <div class="overflow-x-auto max-h-96 custom-scrollbar">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-slate-500 uppercase bg-slate-50 border-b border-slate-200 sticky top-0 z-10 shadow-sm">
+                                    <tr>
+                                        <th class="px-6 py-3 font-semibold">Alumnado</th>
+                                        <th class="px-6 py-3 font-semibold text-center">Nº Part.</th>
+                                        <th class="px-6 py-3 font-semibold w-1/3">Competencias</th>
+                                        <th class="px-6 py-3 font-semibold text-center">Media Val.</th>
+                                        <th class="px-6 py-3 font-semibold w-1/4">Dificultades</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-history-body">
+                                    <!-- Rows injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Chart -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
+                        <h3 class="font-bold text-slate-800 text-lg mb-6">Rendimiento por Competencia</h3>
+                        <div class="relative h-64 w-full">
+                            <canvas id="competencyChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Table 2: Global View -->
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="px-6 py-4 border-b border-slate-100 bg-slate-50">
+                            <h3 class="font-bold text-slate-800 text-lg">Visión Global por Competencias</h3>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-left">
+                                <thead class="text-xs text-slate-500 uppercase bg-slate-50 border-b border-slate-200">
+                                    <tr>
+                                        <th class="px-6 py-3 font-semibold w-1/4">Competencia</th>
+                                        <th class="px-6 py-3 font-semibold w-1/3">Alumnado Participante</th>
+                                        <th class="px-6 py-3 font-semibold w-1/3">Alumnado No Participante</th>
+                                        <th class="px-6 py-3 font-semibold text-center">Media</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-global-body">
+                                    <!-- Rows injected by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TAB 4: EXPORTACIÓN -->
+            <div id="tab-export" class="tab-content">
+                <div class="max-w-4xl mx-auto">
+                    <div class="text-center mb-10">
+                        <h2 class="text-2xl font-bold text-slate-800">Exportación de Datos</h2>
+                        <p class="text-slate-500">Descarga los registros o gestiona la aplicación.</p>
+                    </div>
+            
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                        
+                        <!-- PDF Export -->
+                        <button onclick="exportPDF()" class="group flex flex-col items-center justify-center p-8 bg-white border-2 border-slate-100 rounded-xl hover:border-red-500 hover:bg-red-50 transition-all duration-300 shadow-sm hover:shadow-md">
+                            <div class="w-16 h-16 bg-red-100 text-red-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="file-text" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-lg mb-2">Informe PDF</h3>
+                            <p class="text-center text-sm text-slate-500 mb-4">Informe detallado alumno por alumno.</p>
+                            <span class="text-red-600 font-semibold text-sm flex items-center">
+                                <i data-lucide="download" class="w-4 h-4 mr-2"></i> Descargar
+                            </span>
+                        </button>
+            
+                        <!-- CSV Export -->
+                        <button onclick="exportCSV()" class="group flex flex-col items-center justify-center p-8 bg-white border-2 border-slate-100 rounded-xl hover:border-green-500 hover:bg-green-50 transition-all duration-300 shadow-sm hover:shadow-md">
+                            <div class="w-16 h-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="table" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-lg mb-2">Excel / CSV</h3>
+                            <p class="text-center text-sm text-slate-500 mb-4">Datos crudos para hojas de cálculo.</p>
+                            <span class="text-green-600 font-semibold text-sm flex items-center">
+                                <i data-lucide="download" class="w-4 h-4 mr-2"></i> Descargar
+                            </span>
+                        </button>
+            
+                        <!-- JSON Export -->
+                        <button onclick="exportJSON()" class="group flex flex-col items-center justify-center p-8 bg-white border-2 border-slate-100 rounded-xl hover:border-orange-500 hover:bg-orange-50 transition-all duration-300 shadow-sm hover:shadow-md">
+                            <div class="w-16 h-16 bg-orange-100 text-orange-600 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                                <i data-lucide="file-json" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-bold text-slate-800 text-lg mb-2">Copia JSON</h3>
+                            <p class="text-center text-sm text-slate-500 mb-4">Copia de seguridad completa.</p>
+                            <span class="text-orange-600 font-semibold text-sm flex items-center">
+                                <i data-lucide="download" class="w-4 h-4 mr-2"></i> Descargar
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div class="border-t pt-8 mt-8 border-slate-200">
+                         <div class="flex flex-col sm:flex-row items-center justify-between p-6 bg-red-50 border border-red-100 rounded-xl">
+                            <div class="mb-4 sm:mb-0">
+                                <h3 class="text-red-700 font-bold flex items-center">
+                                    <i data-lucide="trash-2" class="w-5 h-5 mr-2"></i>
+                                    Limpiar Aplicación
+                                </h3>
+                                <p class="text-red-600 text-sm mt-1">Esta acción borrará todos los alumnos, competencias y registros cargados.</p>
+                            </div>
+                            <button onclick="clearAllData()" class="bg-white border border-red-200 text-red-600 hover:bg-red-600 hover:text-white px-5 py-2.5 rounded-lg font-medium transition-colors text-sm shadow-sm">
+                                Limpiar todos los datos
+                            </button>
+                         </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-5xl mx-auto px-4 text-center text-slate-400 text-sm">
+            © 2024 El loco de la mochila. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // --- STATE ---
+        let state = {
+            students: [],
+            competencies: [],
+            participations: []
+        };
+        let chartInstance = null;
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderStars(0);
+        });
+
+        // --- TABS LOGIC ---
+        function switchTab(tabId) {
+            // Hide all content
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(`tab-${tabId}`).classList.add('active');
+
+            // Update buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-indigo-600', 'text-indigo-600');
+                btn.classList.add('border-transparent', 'text-slate-500');
+                // Find icon inside and reset color
+                const icon = btn.querySelector('svg');
+                if(icon) icon.classList.remove('text-indigo-600');
+            });
+
+            const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+            activeBtn.classList.remove('border-transparent', 'text-slate-500');
+            activeBtn.classList.add('border-indigo-600', 'text-indigo-600');
+            const activeIcon = activeBtn.querySelector('svg');
+            if(activeIcon) activeIcon.classList.add('text-indigo-600');
+
+            // Trigger specific tab logic
+            if (tabId === 'class') loadClassTab();
+            if (tabId === 'analysis') loadAnalysisTab();
+        }
+
+        // --- TAB 1: DRAG & DROP LOGIC ---
+        function handleDragOver(e, el, className) {
+            e.preventDefault();
+            e.stopPropagation();
+            el.classList.add(className);
+        }
+
+        function handleDragLeave(e, el, className) {
+            e.preventDefault();
+            e.stopPropagation();
+            el.classList.remove(className);
+        }
+
+        function handleDrop(e, el, className, type) {
+            e.preventDefault();
+            e.stopPropagation();
+            el.classList.remove(className);
+            
+            if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                const file = e.dataTransfer.files[0];
+                // Update the input file just in case we need it later, though we process directly
+                document.getElementById(type === 'students' ? 'file-students' : 'file-curriculum').files = e.dataTransfer.files;
+                processFile(file, type);
+            }
+        }
+
+        function handleFileSelect(e, type) {
+            if (e.target.files.length > 0) {
+                processFile(e.target.files[0], type);
+            }
+        }
+
+        function processFile(file, type) {
+            const loadingEl = document.getElementById(`${type}-loading`);
+            const placeholderEl = document.getElementById(`${type}-placeholder`);
+            const errorEl = document.getElementById(`${type}-error`);
+            const statusEl = document.getElementById(`${type}-status`);
+            const countEl = document.getElementById(`${type}-count`);
+
+            loadingEl.classList.remove('hidden');
+            placeholderEl.classList.add('hidden');
+            errorEl.classList.add('hidden');
+            statusEl.classList.add('hidden');
+
+            const reader = new FileReader();
+
+            reader.onload = (e) => {
+                try {
+                    const data = new Uint8Array(e.target.result);
+                    const workbook = XLSX.read(data, { type: 'array' });
+                    
+                    // Get first sheet
+                    const firstSheetName = workbook.SheetNames[0];
+                    const worksheet = workbook.Sheets[firstSheetName];
+                    
+                    // Convert to JSON (array of arrays) to get the raw structure
+                    // header:1 means we get arrays of values.
+                    const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+                    // Extract Column A (index 0) from each row
+                    // We filter out empty values
+                    const extractedItems = jsonData
+                        .map(row => row[0])
+                        .filter(item => item !== undefined && item !== null && String(item).trim() !== '');
+
+                    if (extractedItems.length === 0) {
+                        throw new Error("El archivo parece estar vacío o no tiene datos en la primera columna.");
+                    }
+
+                    // Store in State
+                    if (type === 'students') {
+                        state.students = extractedItems.map((name, index) => ({
+                            id: `s_${index}`,
+                            name: String(name).trim()
+                        }));
+                        countEl.textContent = state.students.length;
+                        statusEl.classList.remove('hidden');
+                        statusEl.classList.add('flex');
+                    } else {
+                        state.competencies = extractedItems.map((name, index) => ({
+                            id: `c_${index}`,
+                            // We store the full string as 'code' is tricky to infer automatically
+                            // Let's try to be smart: if it has a hyphen/dot, maybe extract code?
+                            // For now, name is the full string.
+                            name: String(name).trim(),
+                            code: (index + 1).toString() // Auto index as code for brevity in charts
+                        }));
+                        countEl.textContent = state.competencies.length;
+                        statusEl.classList.remove('hidden');
+                        statusEl.classList.add('flex');
+                    }
+
+                } catch (err) {
+                    console.error(err);
+                    errorEl.textContent = "Error al leer el archivo. Asegúrate de que es un Excel/CSV válido.";
+                    errorEl.classList.remove('hidden');
+                } finally {
+                    loadingEl.classList.add('hidden');
+                    placeholderEl.classList.remove('hidden');
+                }
+            };
+
+            reader.onerror = () => {
+                errorEl.textContent = "Error de lectura del archivo.";
+                errorEl.classList.remove('hidden');
+                loadingEl.classList.add('hidden');
+                placeholderEl.classList.remove('hidden');
+            };
+
+            reader.readAsArrayBuffer(file);
+        }
+
+        // --- TAB 2: CLASS ---
+        function loadClassTab() {
+            const warning = document.getElementById('no-data-warning');
+            const studentSelect = document.getElementById('select-student');
+            const compSelect = document.getElementById('select-competency');
+
+            // If empty state, show warning
+            if (state.students.length === 0 || state.competencies.length === 0) {
+                warning.classList.remove('hidden');
+                // Disable form inputs
+                studentSelect.disabled = true;
+                compSelect.disabled = true;
+            } else {
+                warning.classList.add('hidden');
+                studentSelect.disabled = false;
+                compSelect.disabled = false;
+            }
+
+            // Populate Selects always (re-render to catch updates)
+            // Save current selection if possible
+            const currentStudent = studentSelect.value;
+            const currentComp = compSelect.value;
+
+            studentSelect.innerHTML = '<option value="">Seleccionar estudiante...</option>';
+            state.students.forEach(s => {
+                const opt = document.createElement('option');
+                opt.value = s.id;
+                opt.textContent = s.name;
+                studentSelect.appendChild(opt);
+            });
+            studentSelect.value = currentStudent; // Restore if ID still exists
+
+            compSelect.innerHTML = '<option value="">Seleccionar competencia...</option>';
+            state.competencies.forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.id;
+                // If name is very long, truncate for dropdown? No, full name required.
+                opt.textContent = c.name;
+                compSelect.appendChild(opt);
+            });
+            compSelect.value = currentComp;
+        }
+
+        function renderStars(currentRating) {
+            const container = document.getElementById('star-container');
+            container.innerHTML = '';
+            for (let i = 1; i <= 5; i++) {
+                const colorClass = i <= currentRating ? 'text-yellow-400 fill-yellow-400' : 'text-slate-200';
+                // Using string for SVG to easily insert
+                const svgHtml = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-star ${colorClass}" onclick="setRating(${i})"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = svgHtml;
+                container.appendChild(wrapper.firstChild);
+            }
+        }
+
+        function setRating(val) {
+            document.getElementById('rating-value').value = val;
+            renderStars(val);
+        }
+
+        function saveParticipation(e) {
+            e.preventDefault();
+            
+            const studentId = document.getElementById('select-student').value;
+            const competencyId = document.getElementById('select-competency').value;
+            const isVolunteer = document.getElementById('check-volunteer').checked;
+            const rating = parseInt(document.getElementById('rating-value').value);
+            const difficulties = document.getElementById('text-difficulties').value;
+            const feedbackEl = document.getElementById('form-feedback');
+
+            if (!studentId || !competencyId || rating === 0) {
+                feedbackEl.textContent = "Por favor completa campos obligatorios y valoración.";
+                feedbackEl.className = "bg-red-50 text-red-700 p-3 rounded-lg text-sm flex items-center";
+                feedbackEl.classList.remove('hidden');
+                return;
+            }
+
+            const newRecord = {
+                id: Date.now().toString(),
+                studentId,
+                competencyId,
+                isVolunteer,
+                rating,
+                difficulties,
+                timestamp: Date.now()
+            };
+            
+            state.participations.push(newRecord);
+
+            // Success UI
+            feedbackEl.textContent = "Participación registrada correctamente.";
+            feedbackEl.className = "bg-green-50 text-green-700 p-3 rounded-lg text-sm flex items-center";
+            feedbackEl.classList.remove('hidden');
+
+            // Reset Form Logic
+            // We keep student? Maybe reset student for next one? Let's keep it blank to force choice.
+            document.getElementById('select-student').value = "";
+            document.getElementById('check-volunteer').checked = false;
+            document.getElementById('text-difficulties').value = '';
+            setRating(0);
+
+            setTimeout(() => feedbackEl.classList.add('hidden'), 3000);
+        }
+
+        // --- TAB 3: ANALYSIS ---
+        function loadAnalysisTab() {
+            const container = document.getElementById('analysis-content');
+            const emptyMsg = document.getElementById('analysis-empty');
+
+            // If no students are loaded, we can't analyze
+            if (state.students.length === 0) {
+                container.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            container.classList.remove('hidden');
+            emptyMsg.classList.add('hidden');
+
+            // Process Data for Table 1 (Participation List - ALL Students)
+            const historyBody = document.getElementById('table-history-body');
+            historyBody.innerHTML = '';
+            
+            // Map over ALL students
+            const studentStats = state.students.map(student => {
+                const parts = state.participations.filter(p => p.studentId === student.id);
+                const total = parts.length;
+
+                let avg = '-';
+                if (total > 0) {
+                    avg = (parts.reduce((acc, c) => acc + c.rating, 0) / total).toFixed(1);
+                }
+                
+                // Get unique competency names
+                let compNames = '-';
+                if (total > 0) {
+                    const uniqueCompIds = [...new Set(parts.map(p => p.competencyId))];
+                    compNames = uniqueCompIds.map(id => {
+                        const c = state.competencies.find(comp => comp.id === id);
+                        return c ? (c.name.length > 15 ? c.name.substring(0,15)+'...' : c.name) : '?';
+                    }).join(', ');
+                }
+
+                // Collect difficulties
+                let diffList = '-';
+                const difficultParts = parts.filter(p => p.difficulties && p.difficulties.trim() !== '');
+                if (difficultParts.length > 0) {
+                     // Just show count or first one? Let's show a small list
+                     diffList = difficultParts.map(p => p.difficulties).join('; ');
+                }
+                
+                return { name: student.name, total, avg, comps: compNames, diffs: diffList };
+            }).sort((a, b) => {
+                 // Sort by name alphabetically or by participation? 
+                 // Usually alphabetical list is better for class lists, but user might want to see activity.
+                 // Let's sort by name to find students easily.
+                 return a.name.localeCompare(b.name);
+            });
+
+            studentStats.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition-colors border-b border-slate-100";
+                
+                const ratingClass = row.avg !== '-' && parseFloat(row.avg) < 3 ? 'text-red-500' : (row.avg !== '-' ? 'text-green-600' : 'text-slate-400');
+                const rowOpacity = row.total === 0 ? 'opacity-60' : 'opacity-100';
+
+                tr.innerHTML = `
+                    <td class="px-6 py-4 font-medium text-slate-900 ${rowOpacity}">${row.name}</td>
+                    <td class="px-6 py-4 text-center">
+                        <span class="inline-flex items-center justify-center px-2.5 py-0.5 rounded-full ${row.total > 0 ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-500'} text-xs font-bold">
+                            ${row.total}
+                        </span>
+                    </td>
+                    <td class="px-6 py-4 text-slate-600 text-xs ${rowOpacity}">${row.comps}</td>
+                    <td class="px-6 py-4 text-center font-bold ${ratingClass}">${row.avg}</td>
+                    <td class="px-6 py-4 text-slate-500 italic text-xs truncate max-w-xs" title="${row.diffs}">${row.diffs}</td>
+                `;
+                historyBody.appendChild(tr);
+            });
+
+            // Process Data for Table 2 & Chart (By Competency)
+            const compStats = state.competencies.map(comp => {
+                const parts = state.participations.filter(p => p.competencyId === comp.id);
+                const participantIds = [...new Set(parts.map(p => p.studentId))];
+                
+                const participantNames = state.students
+                    .filter(s => participantIds.includes(s.id))
+                    .map(s => s.name);
+                
+                const nonParticipantNames = state.students
+                    .filter(s => !participantIds.includes(s.id))
+                    .map(s => s.name);
+
+                const avg = parts.length > 0 ? (parts.reduce((acc, c) => acc + c.rating, 0) / parts.length).toFixed(1) : 0;
+                
+                return { 
+                    id: comp.id,
+                    name: comp.name, 
+                    shortCode: comp.code,
+                    pNames: participantNames,
+                    npNames: nonParticipantNames,
+                    avg: parseFloat(avg) 
+                };
+            });
+
+            // Table 2 (Global View)
+            const globalBody = document.getElementById('table-global-body');
+            globalBody.innerHTML = '';
+            compStats.forEach(row => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition-colors border-b border-slate-100";
+                
+                const makeList = (names, colorClass) => {
+                    if (names.length === 0) return '<span class="text-slate-400 text-xs">-</span>';
+                    return `<div class="max-h-24 overflow-y-auto text-xs ${colorClass} leading-relaxed pr-2 custom-scrollbar">
+                        ${names.join(', ')}
+                    </div>`;
+                };
+
+                tr.innerHTML = `
+                    <td class="px-6 py-4 font-medium text-slate-900 align-top">
+                        <div class="text-sm">${row.name}</div>
+                    </td>
+                    <td class="px-6 py-4 align-top">
+                        <div class="font-semibold text-xs text-green-700 mb-1">Sí (${row.pNames.length})</div>
+                        ${makeList(row.pNames, 'text-slate-600')}
+                    </td>
+                    <td class="px-6 py-4 align-top">
+                        <div class="font-semibold text-xs text-red-700 mb-1">No (${row.npNames.length})</div>
+                        ${makeList(row.npNames, 'text-slate-500')}
+                    </td>
+                    <td class="px-6 py-4 text-center font-bold text-slate-800 align-top pt-6">
+                        ${row.avg > 0 ? row.avg.toFixed(1) : '-'}
+                    </td>
+                `;
+                globalBody.appendChild(tr);
+            });
+
+            // Chart
+            const ctx = document.getElementById('competencyChart').getContext('2d');
+            if (chartInstance) chartInstance.destroy();
+
+            const labels = compStats.map(c => c.name.length > 20 ? c.name.substring(0,20)+'...' : c.name);
+
+            chartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Valoración Media',
+                        data: compStats.map(c => c.avg),
+                        backgroundColor: '#4f46e5',
+                        borderRadius: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: { beginAtZero: true, max: 5 },
+                        x: { ticks: { autoSkip: false, maxRotation: 45, minRotation: 45, font: {size: 10} } }
+                    },
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                title: (ctx) => {
+                                    const idx = ctx[0].dataIndex;
+                                    return compStats[idx].name;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- TAB 4: EXPORT & MANAGE ---
+        function clearAllData() {
+            if (confirm("¿Estás seguro de que quieres borrar TODOS los datos?\n\nSe eliminará la lista de alumnos, las competencias y todo el historial de participación. Esta acción no se puede deshacer.")) {
+                // Reset State
+                state = {
+                    students: [],
+                    competencies: [],
+                    participations: []
+                };
+                
+                // Clear UI Elements in Info Tab
+                document.getElementById('students-status').classList.add('hidden');
+                document.getElementById('students-status').classList.remove('flex');
+                document.getElementById('students-placeholder').classList.remove('hidden');
+                document.getElementById('file-students').value = '';
+
+                document.getElementById('curriculum-status').classList.add('hidden');
+                document.getElementById('curriculum-status').classList.remove('flex');
+                document.getElementById('curriculum-placeholder').classList.remove('hidden');
+                document.getElementById('file-curriculum').value = '';
+
+                // Clear Inputs in Class Tab
+                document.getElementById('select-student').innerHTML = '<option value="">Seleccionar estudiante...</option>';
+                document.getElementById('select-competency').innerHTML = '<option value="">Seleccionar competencia...</option>';
+                
+                // Go back to first tab
+                switchTab('info');
+                alert("Aplicación reiniciada correctamente.");
+            }
+        }
+
+        function exportJSON() {
+            const dataStr = JSON.stringify(state, null, 2);
+            const blob = new Blob([dataStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `participacion_${new Date().toISOString().split('T')[0]}.json`;
+            a.click();
+        }
+
+        function exportCSV() {
+            const headers = ['ID', 'Estudiante', 'Competencia', 'Voluntario', 'Valoracion', 'Dificultades', 'Fecha'];
+            const rows = state.participations.map(p => {
+                const s = state.students.find(st => st.id === p.studentId)?.name || 'Unknown';
+                const c = state.competencies.find(co => co.id === p.competencyId)?.name || 'Unknown';
+                return [
+                    p.id, 
+                    `"${s.replace(/"/g, '""')}"`, 
+                    `"${c.replace(/"/g, '""')}"`, 
+                    p.isVolunteer ? 'Si' : 'No', 
+                    p.rating, 
+                    `"${p.difficulties.replace(/"/g, '""')}"`, 
+                    new Date(p.timestamp).toLocaleDateString()
+                ].join(',');
+            });
+            
+            const csvContent = [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `participacion_${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+
+        function exportPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+
+            // --- Header ---
+            doc.setFillColor(79, 70, 229); // Indigo 600
+            doc.rect(0, 0, 210, 25, 'F');
+            doc.setFontSize(22);
+            doc.setTextColor(255, 255, 255);
+            doc.text('Informe Individual de Participación', 14, 17);
+            
+            doc.setFontSize(10);
+            doc.text(`Fecha: ${new Date().toLocaleDateString()}`, 180, 17, { align: 'right' });
+
+            let yPos = 35;
+
+            // --- General Stats ---
+            doc.setTextColor(0);
+            doc.setFontSize(12);
+            doc.text(`Total Alumnos Registrados: ${state.students.length}`, 14, yPos);
+            yPos += 6;
+            doc.text(`Total Participaciones: ${state.participations.length}`, 14, yPos);
+            yPos += 15;
+
+            // --- Loop per Student ---
+            state.students.sort((a,b) => a.name.localeCompare(b.name)).forEach((student, index) => {
+                
+                // Check for page break need (approx calculation)
+                if (yPos > 250) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+
+                // Student Section Header
+                doc.setFillColor(241, 245, 249); // Slate 100
+                doc.rect(14, yPos - 5, 182, 10, 'F');
+                
+                doc.setFontSize(12);
+                doc.setFont(undefined, 'bold');
+                doc.setTextColor(30, 41, 59); // Slate 800
+                doc.text(`${index + 1}. ${student.name}`, 18, yPos + 1);
+                yPos += 10;
+
+                // Filter Data
+                const parts = state.participations.filter(p => p.studentId === student.id);
+
+                if (parts.length > 0) {
+                    // Calculate Average
+                    const avg = (parts.reduce((a,b) => a + b.rating, 0) / parts.length).toFixed(1);
+                    
+                    doc.setFontSize(10);
+                    doc.setFont(undefined, 'normal');
+                    doc.setTextColor(100);
+                    doc.text(`Participaciones: ${parts.length}  |  Media: ${avg} / 5`, 18, yPos);
+                    yPos += 5;
+
+                    const tableBody = parts.map(p => [
+                        state.competencies.find(c => c.id === p.competencyId)?.name || '?',
+                        p.isVolunteer ? 'Sí' : 'No',
+                        p.rating.toString(),
+                        p.difficulties || '-'
+                    ]);
+
+                    doc.autoTable({
+                        startY: yPos,
+                        head: [['Competencia Específica', 'Vol.', 'Nota', 'Dificultades / Observaciones']],
+                        body: tableBody,
+                        theme: 'grid',
+                        headStyles: { fillColor: [100, 116, 139], fontSize: 9 }, // Slate 500
+                        bodyStyles: { fontSize: 9 },
+                        columnStyles: { 
+                            0: { cellWidth: 80 },
+                            3: { cellWidth: 'auto' }
+                        },
+                        margin: { left: 14, right: 14 },
+                        pageBreak: 'avoid' // Try to keep table with header
+                    });
+
+                    yPos = doc.lastAutoTable.finalY + 15;
+
+                } else {
+                    doc.setFontSize(10);
+                    doc.setFont(undefined, 'italic');
+                    doc.setTextColor(148, 163, 184); // Slate 400
+                    doc.text("Sin participaciones registradas.", 18, yPos + 2);
+                    yPos += 15;
+                }
+            });
+
+            // Footer Copyright
+            const pageCount = doc.internal.getNumberOfPages();
+            for(let i = 1; i <= pageCount; i++) {
+                doc.setPage(i);
+                doc.setFontSize(8);
+                doc.setTextColor(150);
+                doc.text('El loco de la mochila', 105, 290, { align: 'center' });
+            }
+
+            doc.save(`informe_clase_completo_${new Date().toISOString().split('T')[0]}.pdf`);
+        }
+    </script>
+
+
+</body></html>
